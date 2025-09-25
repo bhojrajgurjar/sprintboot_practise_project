@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: newJournalApp
+  data:
+    mongodb:
+      uri: mongodb+srv://bhojrajmca24:fuS94579dLQBXZ7b@cluster0.isdtu.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+      database: JA
+      auto-index-creation: true

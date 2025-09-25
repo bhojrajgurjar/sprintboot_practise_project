@@ -12,22 +12,16 @@ import org.springframework.web.bind.annotation.*;
 public class UserController {
     @Autowired
     private UserService userService;
-    @PostMapping("/create")
-    public ResponseEntity<User> createEntry(@RequestBody User user){
-        return userService.saveUser(user);
-    }
-    @GetMapping("/getAll")
-    public ResponseEntity<?> getAll(){
-        return userService.getAll();
-    }
+
+
     @GetMapping("/id/{id}")
     public ResponseEntity<User> getById(@PathVariable ObjectId id){
         return userService.findById(id);
     }
-    @DeleteMapping("/delete/id/{id}")
-    public ResponseEntity<?> deleteById(@PathVariable ObjectId id){
+    @DeleteMapping("/delete")
+    public ResponseEntity<?> delete(){
 
-        return userService.deleteById(id);
+        return userService.delete();
 
     }
 
@@ -36,7 +30,7 @@ public class UserController {
         return userService.updateById(id,user);
     }
 
-    @PutMapping("update/username")
+    @PutMapping("/update")
     public ResponseEntity<User> updateByUsername(@RequestBody User user){
         return userService.updateByUsername(user);
     }

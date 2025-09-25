@@ -20,28 +20,28 @@ public class JournalEntryController {
 
     @Autowired
     private JournalEntryService journalEntryService;
-    @GetMapping("getAll/{username}")
-    public ResponseEntity<?> GetAllJournalEntriesOfUser(@PathVariable String username){
-        return journalEntryService.getALlJournalEntriesOfUser(username);
+    @GetMapping("getAll")
+    public ResponseEntity<?> GetAllJournalEntriesOfUser(){
+        return journalEntryService.getALlJournalEntriesOfUser();
     }
-    @PostMapping("/create/{username}")
-    public ResponseEntity<JournalEntry> createEntry(@RequestBody JournalEntry journalEntry,@PathVariable String username){
-       return journalEntryService.saveEntry(journalEntry,username);
+    @PostMapping("create-entry")
+    public ResponseEntity<JournalEntry> createEntry(@RequestBody JournalEntry journalEntry){
+       return journalEntryService.saveEntry(journalEntry);
     }
-    @GetMapping("/{username}/id/{id}")
-    public ResponseEntity<JournalEntry> getById(@PathVariable ObjectId id,@PathVariable String username){
+    @GetMapping("get/id/{id}")
+    public ResponseEntity<JournalEntry> getById(@PathVariable ObjectId id){
         return journalEntryService.findById(id);
     }
-    @DeleteMapping("/delete/{username}/id/{id}")
-    public ResponseEntity<?> deleteById(@PathVariable ObjectId id,@PathVariable String username){
+    @DeleteMapping("/delete/id/{id}")
+    public ResponseEntity<?> deleteById(@PathVariable ObjectId id){
 
-        return journalEntryService.deleteById(id,username);
+        return journalEntryService.deleteById(id);
 
     }
 
-    @PutMapping("update/{username}/id/{id}")
-    public ResponseEntity<JournalEntry> updateById(@PathVariable ObjectId id,@RequestBody JournalEntry entry, @PathVariable String username){
-        return journalEntryService.updateById(username,id,entry);
+    @PutMapping("update/id/{id}")
+    public ResponseEntity<JournalEntry> updateById(@PathVariable ObjectId id,@RequestBody JournalEntry entry){
+        return journalEntryService.updateById(id,entry);
     }
 
 
